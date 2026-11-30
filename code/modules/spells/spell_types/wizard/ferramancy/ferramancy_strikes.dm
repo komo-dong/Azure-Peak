@@ -1,5 +1,6 @@
 /datum/action/cooldown/spell/ferramancy_strike
 	parent_type = /datum/action/cooldown/spell/telegraphed_strike
+	expose_caster_on_deflect = FALSE
 	button_icon = 'icons/mob/actions/mage_ferramancy.dmi'
 	sound = 'sound/magic/scrapeblade.ogg'
 	spell_color = GLOW_COLOR_METAL
@@ -11,14 +12,15 @@
 
 	cooldown_time = 15 SECONDS
 	shared_cooldown = "ferramancy_strike"
-	charging_slowdown = 1
+	shared_cooldown_mult = 0.5
+	charge_slowdown = CHARGING_SLOWDOWN_SMALL
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	telegraph_type = /obj/effect/temp_visual/trap/ferramancy
+	telegraph_type = /obj/effect/temp_visual/telegraph/ferramancy
 
 /datum/action/cooldown/spell/ferramancy_strike/falling_crescent
 	name = "Falling Crescent"
@@ -27,7 +29,7 @@
 	button_icon_state = "falling_crescent"
 	invocations = list("Acies Lunata!")
 	blade_class = BCLASS_CUT
-	windup_time = TELEGRAPH_DODGEABLE
+	windup_time = TELEGRAPH_HIGH_IMPACT
 	sweep_step = 0
 	damage = 65
 	swipe_state = "chop"
@@ -35,7 +37,7 @@
 /datum/action/cooldown/spell/ferramancy_strike/falling_crescent/get_sweep_bands()
 	return list(
 		list(list(1, 0), list(1, 1), list(1, 2)),
-		list(list(0, 1), list(0, 2)),
+		list(list(0, 1), list(0, 2), list(0, 3)),
 		list(list(-1, 0), list(-1, 1), list(-1, 2)),
 	)
 
@@ -47,13 +49,13 @@
 
 /datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance
 	name = "Sorcerer's Lance"
-	desc = "Wind up a couched lance, then drive it forward in a straight line, skewering everything up to five tiles ahead. You are slowed and left wide open as you wind it up, but once begun it cannot be stopped - only stepped clear of.\n\n\
+	desc = "Wind up a couched lance, then drive it forward in a straight line, skewering everything up to five tiles ahead. You are slowed and left wide open as you wind it up, but once begun it cannot be stopped - only stepped clear of. This strike can be defended against, but not parried or dodged.\n\n\
 	Deals 35 brute damage to everything caught in the line, piercing through even heavy armor."
 	button_icon_state = "sorcerers_lance"
 	invocations = list("Hasta Perforans!")
 	blade_class = BCLASS_STAB
 	strike_armor_pen = PEN_HEAVY
-	windup_time = TELEGRAPH_HIGH_IMPACT
+	windup_time = 8
 	stop_at_dense = TRUE
 	damage = 35
 	var/line_length = 5
@@ -93,12 +95,12 @@
 
 /datum/action/cooldown/spell/ferramancy_strike/heavens_hammer
 	name = "Heaven's Hammer"
-	desc = "Heave a conjured maul overhead, then bring it crashing down on the ground before you, leaving any struck reeling and vulnerable.\n\n\
+	desc = "Heave a conjured maul overhead, then bring it crashing down on the ground before you, leaving any struck reeling and vulnerable. This strike can be defended against, but not parried or dodged.\n\n\
 	Deals 50 brute damage and applies Vulnerable to everything in the smash."
 	button_icon_state = "hammer_of_heaven"
 	invocations = list("Malleus Caeli!")
 	blade_class = BCLASS_BLUNT
-	windup_time = TELEGRAPH_HIGH_IMPACT
+	windup_time = TELEGRAPH_AREA_DENIAL
 	damage = 50
 	sweep_step = 0
 	impact_delay = 4
@@ -122,13 +124,13 @@
 	var/fwd_y = 0
 	switch(facing)
 		if(NORTH)
-			fwd_y = 32
+			fwd_y = 64
 		if(SOUTH)
-			fwd_y = -32
+			fwd_y = -64
 		if(EAST)
-			fwd_x = 32
+			fwd_x = 64
 		if(WEST)
-			fwd_x = -32
+			fwd_x = -64
 	var/matrix/upright = matrix()
 	upright.Scale(hammer_scale)
 	upright.Turn(180)
@@ -189,15 +191,7 @@
 	vis_holder = null
 	return ..()
 
-/obj/effect/temp_visual/trap
-	icon = 'icons/effects/effects.dmi'
-	icon_state = "trap"
-	light_outer_range = 2
-	duration = 12
-	layer = MASSIVE_OBJ_LAYER
-
-/obj/effect/temp_visual/trap/ferramancy
-	color = GLOW_COLOR_METAL
+/obj/effect/temp_visual/telegraph/ferramancy
 	light_color = GLOW_COLOR_METAL
 	duration = 3 SECONDS
 

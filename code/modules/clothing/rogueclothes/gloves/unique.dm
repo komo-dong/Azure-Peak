@@ -40,6 +40,7 @@
 	sewrepair = TRUE
 	salvage_result = /obj/item/natural/cloth
 	unarmed_bonus = 3 //Light armor with good durability and a flat unarmed damage bonus. Loadout-selectable.
+	unarmed_weapon_effects = TRUE
 
 /obj/item/clothing/gloves/roguetown/bandages/get_mechanics_examine(mob/user)
 	. = ..()
@@ -68,6 +69,7 @@
 	anvilrepair = /datum/skill/craft/weaponsmithing
 	smeltresult = /obj/item/ingot/steel
 	unarmed_bonus = 8
+	unarmed_weapon_effects = TRUE
 
 /obj/item/clothing/gloves/roguetown/knuckles/get_mechanics_examine(mob/user)
 	. = ..()
@@ -79,6 +81,19 @@
 	desc = "A mean looking pair of bronze knuckles. Mildly heavier than its steel counterpart, making it a solid defensive option, if less wieldy."
 	icon_state = "bronzeknuckle"
 	smeltresult = /obj/item/ingot/bronze
+
+/obj/item/clothing/gloves/roguetown/knuckles/iron
+	name = "iron knuckles"
+	desc = "A mean looking pair of iron knuckles, not that good in quality but they do the job."
+	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon_state = "ironknuckle"
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
+	w_class = WEIGHT_CLASS_SMALL
+	armor = ARMOR_PADDED_BAD
+	max_integrity = ARMOR_INT_SIDE_LEATHER -50 // 150 — small iron pieces, leather-tier durability
+	anvilrepair = /datum/skill/craft/weaponsmithing
+	smeltresult = /obj/item/ingot/iron
+	unarmed_bonus = 7
 
 /obj/item/clothing/gloves/roguetown/knuckles/psydon
 	name = "psydonic knuckles"

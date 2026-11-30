@@ -50,7 +50,7 @@ SUBSYSTEM_DEF(role_class_handler)
 /*
 	We init and build the ass lists
 */
-/datum/controller/subsystem/role_class_handler/Initialize()
+/datum/controller/subsystem/role_class_handler/Initialize(mapload)
 	build_category_lists()
 
 	initialized = TRUE
@@ -98,8 +98,10 @@ SUBSYSTEM_DEF(role_class_handler)
 		//XTRA_MEATY.PQ_boost_divider = 10
 	else
 		var/datum/job/roguetown/RT_JOB = SSjob.GetJob(H.job)
-		if(RT_JOB.advclass_cat_rolls.len)
+		if(LAZYLEN(RT_JOB.advclass_cat_rolls))
 			XTRA_MEATY.class_cat_alloc_attempts = RT_JOB.advclass_cat_rolls
+		else // no advclasses here sire
+			return
 
 		//if(RT_JOB.PQ_boost_divider)
 			//XTRA_MEATY.PQ_boost_divider = RT_JOB.PQ_boost_divider
@@ -130,7 +132,6 @@ SUBSYSTEM_DEF(role_class_handler)
 			return FALSE // Along with stop here as they didn't get it.
 
 
-	H.advsetup = FALSE // This is actually on a lot of shit, so its a ghetto selector protector if u need one
 	if(H.mind)
 		H.mind.picked_advclass = picked_class
 	picked_class.equipme(H)
@@ -168,7 +169,7 @@ SUBSYSTEM_DEF(role_class_handler)
 				var/datum/class_select_handler/found_menu = class_select_handlers[HANDLER]
 
 				if(target_datum in found_menu.rolled_classes) // We found the target datum in one of the classes they rolled aka in the list of options they got visible,
-					found_menu.rolled_class_is_full(target_datum) //  inform the datum of its error.
+					found_menu.rolled_class_is_full(target_datum) //	inform the datum of its error.
 
 /datum/controller/subsystem/role_class_handler/proc/get_advclass_by_name(advclass_name)
 	for(var/category in sorted_class_categories)

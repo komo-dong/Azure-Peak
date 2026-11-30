@@ -1,4 +1,4 @@
-#define STATE_SAFE 			0
+#define STATE_SAFE			0
 #define STATE_MARTYR		1
 #define STATE_MARTYRULT		2
 
@@ -225,12 +225,12 @@
 								success = TRUE
 								break
 						if(success)	//The SAFE option
-							if(alert("You are within holy grounds. Do you wish to call your god to aid in its defense? (You will live if the duration ends within the Church.)", "Your Oath", "Yes", "No") == "Yes")
+							if(alert(user, "You are within holy grounds. Do you wish to call your god to aid in its defense? (You will live if the duration ends within the Church.)", "Your Oath", "Yes", "No") == "Yes")
 								is_activating = TRUE
 								activate(user, STATE_SAFE)
 						else	//The NOT SAFE option
-							if(alert("You are trying to activate the weapon outside of holy grounds. Do you wish to fulfill your Oath of Vengeance? (You will die.)", "Your Oath", "Yes", "No") == "Yes")
-								var/choice = alert("You pray to your god. How many minutes will you ask for? (Shorter length means greater boons)","Your Oath (It is up to you if your death is canon)", "Six", "Two", "Nevermind")
+							if(alert(user, "You are trying to activate the weapon outside of holy grounds. Do you wish to fulfill your Oath of Vengeance? (You will die.)", "Your Oath", "Yes", "No") == "Yes")
+								var/choice = alert(user, "You pray to your god. How many minutes will you ask for? (Shorter length means greater boons)","Your Oath (It is up to you if your death is canon)", "Six", "Two", "Nevermind")
 								switch(choice)
 									if("Six")
 										is_activating = TRUE
@@ -433,7 +433,7 @@
 
 				I.max_blade_int = 9999
 				I.blade_int = I.max_blade_int
-				
+
 				current_holder.adjust_skillrank(/datum/skill/misc/athletics, 6, FALSE)
 
 				current_holder.STASTR = 20
@@ -512,11 +512,13 @@
 	//They get those traits during sword activation, anyway.
 	//Dual wielder is there to stand-in for ambidextrous in case they activate their sword in their off-hand.
 	virtue_restrictions = list(/datum/virtue/utility/noble, /datum/virtue/combat/second_chance, /datum/virtue/utility/hollow, /datum/virtue/combat/dualwielder, /datum/virtue/heretic/zchurch_keyholder)
+	vice_restrictions = list(/datum/charflaw/silverweakness)
 
 	advclass_cat_rolls = list(CTAG_MARTYR = 2)
 	job_subclasses = list(
 		/datum/advclass/martyr
 	)
+	has_subprefs = FALSE // only one subclass
 
 /datum/advclass/martyr
 	name = "Martyr"
@@ -573,8 +575,9 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
 	pants = /obj/item/clothing/under/roguetown/platelegs/holysee
 	cloak = /obj/item/clothing/cloak/holysee
-	id = /obj/item/clothing/neck/roguetown/psicross/undivided
+	id = /obj/item/clothing/neck/roguetown/psicross/silver/undivided
 	backpack_contents = list(
+		/obj/item/rope/chain = 1,
 		/obj/item/rogueweapon/huntingknife/idagger/silver = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
 		/obj/item/mini_flagpole/church,
@@ -649,7 +652,7 @@
 		blade_class = BCLASS_CHOP
 
 
-/obj/item/rogueweapon/sword/long/martyr/Initialize()
+/obj/item/rogueweapon/sword/long/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
 		qdel(src)
@@ -679,7 +682,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -755,7 +758,7 @@
 		item_d_type = "fire"
 		blade_class = BCLASS_SMASH
 
-/obj/item/rogueweapon/greataxe/steel/doublehead/martyr/Initialize()
+/obj/item/rogueweapon/greataxe/steel/doublehead/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
 		qdel(src)
@@ -785,7 +788,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -844,7 +847,7 @@
 		blade_class = BCLASS_EFFECT
 		swingdelay = 2
 
-/obj/item/rogueweapon/mace/goden/martyr/Initialize()
+/obj/item/rogueweapon/mace/goden/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
 		qdel(src)
@@ -874,7 +877,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -935,7 +938,7 @@
 		item_d_type = "fire"
 
 
-/obj/item/rogueweapon/spear/partizan/martyr/Initialize()
+/obj/item/rogueweapon/spear/partizan/martyr/Initialize(mapload)
 	. = ..()
 	if(SSroguemachine.martyrweapon)
 		qdel(src)
@@ -965,7 +968,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -1027,7 +1030,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -1069,7 +1072,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -1112,7 +1115,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -1154,7 +1157,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE
@@ -1200,7 +1203,7 @@
 			H.adjust_fire_stacks(5)
 			H.ignite_mob()
 		return FALSE
-	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]]."))
+	to_chat(user, span_warning("A painful jolt across your entire body sends you to the ground. You cannot touch [src]."))
 	H.emote("groan", forced = TRUE)
 	H.Stun(10)
 	return FALSE

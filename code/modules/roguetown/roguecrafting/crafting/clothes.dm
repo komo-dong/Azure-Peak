@@ -7,7 +7,6 @@
 		/obj/item/natural/bone = 3,
 		/obj/item/natural/fibers = 1,
 		)
-	sellprice = 10
 	verbage_simple = "craft"
 	verbage = "crafted"
 	craftdiff = 0
@@ -33,7 +32,6 @@
 		/obj/item/natural/hide = 1,
 		/obj/item/natural/bone = 2,
 		)
-	sellprice = 12
 	tools = list(/obj/item/needle)
 	skillcraft = /datum/skill/craft/sewing
 	verbage_simple = "sew"
@@ -49,7 +47,6 @@
 		/obj/item/natural/hide = 1,
 		/obj/item/natural/fibers = 1,
 		)
-	sellprice = 6
 	tools = list(/obj/item/needle)
 	skillcraft = /datum/skill/craft/sewing
 	verbage_simple = "sew"
@@ -266,7 +263,7 @@
 	verbage = "ties"
 
 /datum/crafting_recipe/roguetown/survival/flowercrown_rosa_gray
-	name = "gray rosa crown"
+	name = "gray flower crown"
 	display_category = ITEM_CAT_GARMENT_COMMON
 	category = "Clothes"
 	result = /obj/item/flowercrown/rosa/dyecrown
